@@ -1,12 +1,12 @@
 # Prompts for Claude or ChatGPT
 
-Copy a prompt, fill in the parts in `[brackets]` and attach the files it names. An assistant that can open links or run in your config folder can read them itself.
+Copy a prompt, fill in the parts in `[brackets]` and attach the files it names. An assistant that can open links or run in your config folder can read them itself. One that can reach your printer should read [AGENTS.md](AGENTS.md) first.
 
 Read every answer before you use it. A wrong pin or direction can drive the docks into the head. Remove API keys, passwords and Moonraker secrets from any file you share.
 
 ## 1. Fit the config to my board
 
-Attach: your `printer.cfg`, `klipper/dock_slider.cfg` (or `dock_slider_sensorless.cfg` and `dock_slider.py`) and `klipper/README.md`.
+Attach: your `printer.cfg`, `klipper/dock_slider.cfg` (or `dock_slider_sensorless.cfg`) and `klipper/README.md`.
 
 ```text
 I am adding the Voron Dock Slider to my Klipper printer. It uses two stepper motors, one per side, that move one rail together. 0 mm is the swap position on the hard stops and 65 mm is parked.
@@ -43,8 +43,9 @@ Attach: your tool changer config and macros, `klipper/dock_slider.cfg` and `klip
 
 ```text
 Add the Voron Dock Slider to my tool change macros. Rules:
-- SLIDER_SWAP brings the docks in. It must finish before the head moves toward the docks.
-- SLIDER_PARK sends them out. It may only run after the head has moved back.
+- While the docks are in, the head may only move straight in and straight out, never sideways, or the filament tubes catch.
+- So: docks out, line the head up with the dock, SLIDER_SWAP, straight in, hook or unhook, straight back, SLIDER_PARK, and only then sideways. Changing tools does this twice.
+- After each pickup and drop, check the tool switch while the docks are still in. Stop with an error if it is wrong.
 - Both stop with an error if the nozzle Y is lower than variable_safe_y. Move the head back first; do not remove the check.
 - SLIDER_HOME must run once after every restart or motors-off, after X and Y are homed.
 - The docks must not be moved while the head is between them.
@@ -57,7 +58,7 @@ Show me the change as a before and after for each macro, and explain the order o
 Attach: `klipper/README.md` and `dock_slider_sensorless.cfg`.
 
 ```text
-Help me tune sensorless homing on my Voron Dock Slider, following "Tuning" in the attached README. Ask me for one test at a time, for the left and the right side separately. Keep a table of the SGTHRS values, and whether each side stopped too early, stopped cleanly or ground against the stop. At the end give me the two driver_SGTHRS values and the range you took them from. If the range is less than about 5, tell me to use switches instead.
+Help me tune sensorless homing on my Voron Dock Slider, following "Setup" and "Tuning" in the attached README. First check with me that the directions are right and variable_safe_y is set. Then ask me to run SLIDER_TUNE and paste the console output. Make a table per side of the value and the distance, and mark which values felt the stop, stopped too early or felt nothing. Give me one driver_SGTHRS per side from the middle of its good range. If only one value works on a side, tell me to use switches instead. Then have me run SLIDER_HOME five times.
 ```
 
 ## 5. Something went wrong

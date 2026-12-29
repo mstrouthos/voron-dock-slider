@@ -8,9 +8,9 @@ A motorised tool dock for Voron toolchangers. The row of docks slides 65 mm out 
 
 ## Interactive assembly guide
 
-The guide shows the assembly step by step on a Voron Trident 250, for all four versions. You can turn the model, move the slider and click any part for its name.
+The guide shows the assembly step by step on a Voron Trident 250, for all four versions, with the wiring of the motors and switches to an Octopus v1.1. You can turn the model, move the slider and click any part for its name.
 
-Download the repository and open [`docs/index.html`](docs/index.html) in a browser. It needs an internet connection for the 3D library (three.js).
+Download the repository and open [`docs/index.html`](docs/index.html) in a browser. It needs an internet connection for the 3D library (three.js) and for the A4T-C docks and tools, which it loads from the A4T-C repository. Without those it shows plain blocks.
 
 ## Choose a version
 
@@ -38,15 +38,15 @@ Each version folder has everything for that version: STL files ready to print, S
 - A Voron Trident 250 or 300. The CAD is a Trident 250. The sizes for the 300 are worked out, not modelled.
 - Room for 5 docks on a 250 and 6 on a 300, 55 mm apart.
 - Two free stepper drivers. The config is written for a BTT Octopus v1.1 with TMC2209 drivers.
-- Klipper from 14 February 2026 or newer.
+- Klipper: any recent version for sensorless homing (tested on v0.12), 14 February 2026 or newer for homing with switches.
 
 ## Set it up
 
 1. Choose a version, print its parts and buy the parts in its list.
 2. Build it with the 3D guide.
 3. Wire the two motors, and two switches if you use them.
-4. Follow [klipper/README.md](klipper/README.md): homing with switches, or sensorless.
-5. On another board, or if you want help, paste one of the texts from [PROMPTS.md](PROMPTS.md) into Claude or ChatGPT.
+4. Follow [klipper/README.md](klipper/README.md): homing with switches or sensorless, then dock positions and tool changes.
+5. On another board, or if you want help, paste one of the texts from [PROMPTS.md](PROMPTS.md) into Claude or ChatGPT. An AI agent that works on your printer directly should start with [AGENTS.md](AGENTS.md).
 
 ## What has been checked
 
@@ -56,7 +56,8 @@ Each version folder has everything for that version: STL files ready to print, S
 | Any other toolchanger or printer | Not tested |
 | All four versions: clashes over the full travel, screw lengths, printing without supports | Checked in CAD |
 | STEP files against the STL files | Compared: same size and volume |
-| Klipper macros, both homing methods, with faults | Run through Klipper's own code with simulated motors and switches, not on a real board |
+| Sensorless homing and docks in and out | Used on a real Voron 300 with an Octopus v1.1: 10 tool changes in a row, cold, not yet in a print. The self-check in the file was improved since, see [klipper/README.md](klipper/README.md) |
+| Homing with switches | Run through Klipper's own code with simulated motors and switches, not on a real board |
 | Sizes for the Trident 300 | Calculated only |
 
 Print and test one side first. Make the first moves slowly, with a finger on the power switch.
@@ -81,4 +82,4 @@ The dock and tool files are not included here. Get them from [A4T-C](https://git
 
 ## Licence
 
-[GPL-3.0](LICENSE). The panel clip and the printer in the guide come from the [Voron Trident](https://github.com/VoronDesign/Voron-Trident), also GPL-3.0. This is not an official Voron Design or A4T-C project.
+[GPL-3.0](LICENSE). The panel clip and the printer in the guide come from the [Voron Trident](https://github.com/VoronDesign/Voron-Trident), also GPL-3.0. The docks and tools in the guide are not in this repository: the page loads them from [A4T-C](https://github.com/A4T-C/A4T-C), licensed CC BY-NC-SA 4.0. This is not an official Voron Design or A4T-C project.
